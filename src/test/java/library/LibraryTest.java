@@ -1,5 +1,5 @@
 package library;
-
+import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 import java.time.LocalDate;
@@ -91,5 +91,12 @@ class LibraryTest {
 
         assertThrows(IllegalStateException.class,
                 () -> library.lend("M-01", "C-6", DAY));
+    }
+    @Test
+    void searchByTitleIgnoresCase() {
+        List<Book> results = library.searchByTitle("software");
+
+        assertEquals(1, results.size());
+        assertEquals("Software Engineering", results.get(0).getTitle());
     }
 }
