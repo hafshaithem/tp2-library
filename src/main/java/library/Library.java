@@ -1,5 +1,5 @@
 package library;
-
+import java.util.stream.Collectors;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -84,5 +84,13 @@ public class Library {
         }
 
         throw new IllegalStateException("No active loan found");
+        
     }
+    public List<Book> searchByTitle(String keyword) {
+        return books.values().stream()
+                .filter(book -> book.getTitle()
+                        .toLowerCase()
+                        .contains(keyword.toLowerCase()))
+                .collect(Collectors.toList());
+}
 }
